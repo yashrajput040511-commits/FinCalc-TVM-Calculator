@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriGrow | Complete Financial Dashboard</title>
+<style>
+:root{--bg:#fff7ef;--surface:#fff;--ink:#2b180e;--muted:#7c5f4e;--line:#f1e3d7;--accent:#c96f2d;--soft:#ffead8;--dark:#5a321d;--shadow:0 10px 28px #5a321d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Segoe UI,Arial}button,input,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}aside{background:var(--dark);color:#fff3e9;padding:25px 17px;display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:40px;height:40px;border-radius:13px;background:#ffd3a6;display:grid;place-items:center;color:var(--dark);font-size:22px}.brand b{display:block;font-size:17px}.brand small{color:#e2c4ae;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#cfa98e;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:6px}.nav a{color:#ebd3c1;text-decoration:none;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center;font-size:13px}.nav a.active,.nav a:hover{background:#78452a;color:white}.nav a span{width:20px;text-align:center;font-size:16px}.side-note{margin-top:auto;border:1px solid #825035;border-radius:14px;padding:14px;color:#ebd3c1;font-size:12px}.side-note b{color:white;display:block}
+main{padding:28px clamp(15px,3vw,40px);max-width:1550px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:10px}.crumb{font-size:12px;color:var(--muted)}.pill{background:white;border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-size:11px;color:#6e503f}
+.tab-panel{display:none}.tab-panel.active{display:block;animation:in .18s ease}@keyframes in{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(115deg,#5a321d,#c96f2d);color:white;border-radius:20px;padding:27px;display:grid;grid-template-columns:1.5fr .7fr;gap:18px;box-shadow:var(--shadow)}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#ffd3a6;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(27px,3vw,38px);line-height:1.1;margin:10px 0}.hero p{color:#f9e6d7;max-width:650px}.hero-stat{align-self:center;justify-self:end;background:#ffffff18;border:1px solid #ffffff35;border-radius:15px;padding:16px;min-width:190px}.hero-stat strong{display:block;font-size:25px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:25px 0 13px;gap:10px}.section-head h2{font-size:19px;margin:0}.section-head p,.desc{margin:3px 0 0;color:var(--muted);font-size:11px}.subtle{font-size:11px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.metric{padding:15px}.metric small{color:var(--muted);font-size:11px}.metric strong{display:block;font-size:22px;margin:7px 0}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{padding:18px;min-width:0}.panel h3{font-size:15px;margin:0 0 3px}.panel .desc{margin:0 0 14px}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;color:#6f5343;font-size:11px;margin-bottom:4px}.field input,.field select{width:100%;border:1px solid #ead8c9;border-radius:8px;padding:9px 10px;background:#fffcfa;color:var(--ink);outline:none;min-width:0}.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #c96f2d1c}.hint{font-size:10px;color:#937564;margin-top:3px}
+.result{margin-top:14px;background:var(--soft);border:1px solid #f5d3b6;border-radius:11px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}.result span{font-size:11px;color:#7a4b2d}.result strong{font-size:21px;color:#a8561c;text-align:right}.formula{background:#fcf6f0;border-radius:8px;padding:10px 11px;font:11px ui-monospace,Consolas,monospace;color:#683d24;margin-top:11px;overflow-wrap:anywhere}
+.btn{border:0;background:var(--accent);color:white;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:650}.btn.secondary{background:var(--soft);color:#7b411b;border:1px solid #f4d3b8}.btn.danger{background:#fff0ed;color:#a33b2d;border:1px solid #f2c9c1}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;font-size:11px;min-width:480px}.table th{text-align:left;color:#876958;font-weight:650;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:9px 6px;border-bottom:1px solid var(--line)}.table td{padding:9px 6px;border-bottom:1px solid #f6ebe1;vertical-align:middle}.table input,.table select{width:100%;min-width:75px;border:1px solid #ead8c9;border-radius:6px;padding:7px;background:#fffcfa}.table tr:last-child td{border:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.mini{border:1px solid var(--line);background:#fffcfa;border-radius:10px;padding:11px}.mini span{font-size:10px;color:var(--muted);display:block}.mini b{font-size:17px}.status{padding:10px 12px;border-radius:9px;background:#f3f8ed;color:#42652b;font-size:12px;margin-top:12px}.status.warn{background:#fff3e4;color:#8a511c}.status.bad{background:#fff0ed;color:#a33b2d}
+.note{font-size:11px;color:var(--muted);margin-top:10px}.recommendations{padding-left:18px;margin:8px 0 0;font-size:12px}.recommendations li{margin:6px 0}.footer{text-align:center;color:#a58977;font-size:10px;padding:25px 0 8px}
+@media(max-width:950px){.app{grid-template-columns:1fr}aside{padding:12px 15px;gap:10px}.nav-label,.side-note{display:none}.nav{display:flex;overflow:auto}.nav a{white-space:nowrap;padding:8px 10px}.hero{grid-template-columns:1fr}.hero-stat{justify-self:start}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){main{padding:16px 12px}.grid2{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.hero{padding:21px}.section-head{align-items:start;flex-direction:column}}
+</style></head>
+<body><div class="app">
+<aside><div class="brand"><div class="logo">✳</div><div><b>AgriGrow</b><small>Finance workspace</small></div></div>
+<div><div class="nav-label">FINANCIAL TOOLS</div><nav class="nav">
+<a class="active" href="#overview" data-tab="overview"><span>⌂</span>Overview</a>
+<a href="#capital" data-tab="capital"><span>◈</span>Cost of capital</a>
+<a href="#budget" data-tab="budget"><span>▤</span>Capital budgeting</a>
+<a href="#working" data-tab="working"><span>◫</span>Working capital</a>
+</nav></div><div class="side-note"><b>Farm finance, made clear</b>Editable financial calculators for an agriculture services business. Replace sample assumptions with your own figures.</div></aside>
+<main><div class="top"><div class="crumb">AgriGrow / <b>Financial dashboard</b></div><span class="pill">INR · India</span></div>
+<section class="tab-panel active" data-panel="overview"><div class="hero"><div><div class="eyebrow">Agriculture-as-a-service · financial plan</div><h1>Grow smarter.<br>Plan every rupee.</h1><p>Estimate financing costs, test investment projects and manage seasonal working capital with three connected financial tools.</p></div><div class="hero-stat"><small>Project investment</small><strong id="heroInvestment">₹12.00 lakh</strong><small>Editable in Capital Budgeting</small></div></div>
+<div class="section-head"><div><h2>Financial snapshot</h2><p>Live results from the three calculators</p></div></div><div class="metrics">
+<div class="metric"><small>Weighted average cost of capital</small><strong id="mWacc">—</strong><small>Annual WACC</small></div>
+<div class="metric"><small>Net present value</small><strong id="mNpv">—</strong><small>Project value today</small></div>
+<div class="metric"><small>Net working capital</small><strong id="mWC">—</strong><small>Current assets less liabilities</small></div>
+<div class="metric"><small>Profitability index</small><strong id="mPI">—</strong><small>PV inflows / investment</small></div></div>
+<div class="section-head"><div><h2>How to use the dashboard</h2><p>Choose a tab and enter your project or business information</p></div></div>
+<div class="cards"><div class="mini"><span>01 · Financing</span><b>Cost of capital</b><p class="note">Add equity, preference and debt instruments. WACC uses their funding weights.</p></div><div class="mini"><span>02 · Investment</span><b>Capital budgeting</b><p class="note">Enter each year's cash flow and discount rate to compare six project measures.</p></div><div class="mini"><span>03 · Operations</span><b>Working capital</b><p class="note">Estimate inventory, receivable and payable days and review optimization tips.</p></div></div>
+</section>
+
+<section class="tab-panel" data-panel="capital"><div class="section-head"><div><h2>01 · Estimation of cost of capital</h2><p>Add each source of finance, classify it and enter its instrument details</p></div></div>
+<div class="panel"><h3>Sources of capital</h3><p class="desc">Select Equity, Preference or Debt for each source. Amounts are the funds raised and are used to calculate weights.</p>
+<div class="actions"><button class="btn" id="addCapital">+ Add source of capital</button><button class="btn secondary" id="resetCapital">Reset sample sources</button></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Source / instrument</th><th>Classification</th><th>Amount raised (₹)</th><th>Dividend / interest / return details</th><th>Cost of source</th><th>Weight</th><th></th></tr></thead><tbody id="capitalRows"></tbody></table></div>
+<div class="field-grid" style="max-width:520px;margin-top:13px"><div class="field"><label>Corporate tax rate (%)</label><input id="taxRate" type="number" min="0" max="100" step=".1" value="25"><div class="hint">Tax shield applies to debt only</div></div><div class="field"><label>Cost of equity method</label><select id="equityMethod"><option value="ddm">Dividend growth model (D₁/P₀ + g)</option><option value="capm">CAPM (Rf + β × market premium)</option></select></div></div>
+<div class="result"><div><span>Weighted average cost of capital (WACC)</span><br><span>After-tax debt cost; funding-amount weights</span></div><strong id="wacc">—</strong></div>
+<div class="cards"><div class="mini"><span>Total funds raised</span><b id="totalFunds">—</b></div><div class="mini"><span>Equity + preference weight</span><b id="ownershipWeight">—</b></div><div class="mini"><span>Debt weight</span><b id="debtWeight">—</b></div></div>
+<div id="capitalMessage" class="status">Add funding sources to calculate WACC.</div>
+<p class="note">Cost formulas: Equity by DDM = next dividend ÷ current share price + growth rate; Equity by CAPM = risk-free rate + beta × market risk premium; Preference = annual preference dividend ÷ net issue proceeds; Debt = annual interest ÷ net debt proceeds, adjusted by (1 − tax rate) for WACC. For redeemable debt, this dashboard uses a current-yield approximation, not an exact yield-to-maturity calculation.</p></div>
+</section>
+
+<section class="tab-panel" data-panel="budget"><div class="section-head"><div><h2>02 · Capital budgeting</h2><p>Enter the initial investment and cash inflow for each year of the project</p></div></div>
+<div class="grid2"><section class="panel"><h3>Project assumptions</h3><p class="desc">Cash flows may differ from year to year. Add or remove years as required.</p>
+<div class="field-grid"><div class="field"><label>Initial investment (₹)</label><input id="investment" type="number" min="0" value="1200000"></div><div class="field"><label>Discount rate (%)</label><input id="discount" type="number" min="0" step=".1" value="12"></div><div class="field"><label>Salvage value at final year (₹)</label><input id="salvage" type="number" min="0" value="100000"></div><div class="field"><label>Average investment basis</label><select id="arrBasis"><option value="average">Average investment (incl. salvage)</option><option value="initial">Initial investment</option></select></div></div>
+<div class="actions"><button class="btn" id="addYear">+ Add year</button><button class="btn secondary" id="resetYears">Reset 5-year example</button></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Year</th><th>Net cash inflow (₹)</th><th>Accounting profit (optional) (₹)</th><th></th></tr></thead><tbody id="cashRows"></tbody></table></div>
+<p class="note">If accounting profit is left blank, ARR estimates annual profit as cash inflow minus straight-line depreciation. This is an educational approximation; enter actual accounting profit where available.</p>
+</section><section class="panel"><h3>Capital budgeting results</h3><p class="desc">All six measures update automatically from your inputs</p>
+<table class="table" style="min-width:0"><tbody>
+<tr><td>Payback period</td><td id="payback">—</td></tr><tr><td>Accounting rate of return (ARR)</td><td id="arr">—</td></tr><tr><td>Discounted payback period</td><td id="dpb">—</td></tr><tr><td>Net present value (NPV)</td><td id="npv">—</td></tr><tr><td>Internal rate of return (IRR)</td><td id="irr">—</td></tr><tr><td>Profitability index (PI)</td><td id="pi">—</td></tr>
+</tbody></table><div id="budgetStatus" class="status">Enter project details to assess feasibility.</div>
+<div class="formula">NPV = Σ [CFₜ ÷ (1 + r)ᵗ] − Initial investment<br>PI = PV of future inflows ÷ Initial investment<br>ARR = Average annual accounting profit ÷ Average investment × 100<br>IRR is the discount rate at which NPV = 0.</div></section></div>
+<div class="panel" style="margin-top:14px"><h3>Decision guidance</h3><ul class="recommendations" id="budgetAdvice"><li>Results and feasibility guidance will appear here.</li></ul><p class="note">Typical guidance: NPV should be positive, IRR should exceed the required return, PI should exceed 1, and shorter payback periods are generally preferred. ARR should be compared with the organization's target. Consider all measures together.</p></div>
+</section>
+
+<section class="tab-panel" data-panel="working"><div class="section-head"><div><h2>03 · Working capital estimation</h2><p>Estimate operating-cycle days and the funds tied up in current assets</p></div></div>
+<div class="grid2"><section class="panel"><h3>Operating and cost inputs</h3><p class="desc">Use annual values for a consistent 365-day calculation</p>
+<div class="field-grid">
+<div class="field"><label>Annual production / operating cost (₹)</label><input id="annualCost" type="number" min="0" value="3600000"></div>
+<div class="field"><label>Annual raw material purchases (₹)</label><input id="annualMaterials" type="number" min="0" value="1800000"></div>
+<div class="field"><label>Annual credit sales (₹)</label><input id="annualCreditSales" type="number" min="0" value="4800000"></div>
+<div class="field"><label>Raw material holding period (days)</label><input id="rmDays" type="number" min="0" value="30"></div>
+<div class="field"><label>WIP period (days)</label><input id="wipDays" type="number" min="0" value="10"></div>
+<div class="field"><label>WIP completion (%)</label><input id="wipPercent" type="number" min="0" max="100" value="50"></div>
+<div class="field"><label>Finished goods holding (days)</label><input id="fgDays" type="number" min="0" value="20"></div>
+<div class="field"><label>Debtors collection period (days)</label><input id="debtorDays" type="number" min="0" value="30"></div>
+<div class="field"><label>Creditors payment period (days)</label><input id="creditorDays" type="number" min="0" value="25"></div>
+<div class="field"><label>Cash / minimum operating buffer (₹)</label><input id="cashBuffer" type="number" min="0" value="150000"></div>
+<div class="field"><label>Other current assets (₹)</label><input id="otherCA" type="number" min="0" value="50000"></div>
+<div class="field"><label>Other short-term liabilities (₹)</label><input id="otherCL" type="number" min="0" value="100000"></div>
+</div><p class="note">Inventory and receivable values are estimated using annual cost or credit sales divided by 365. WIP is adjusted by the completion percentage. Creditors are estimated from annual raw-material purchases.</p></section>
+<section class="panel"><h3>Working capital cycle results</h3><p class="desc">Estimated days and current asset / liability values</p>
+<table class="table" style="min-width:0"><tbody>
+<tr><td>Raw material holding period</td><td id="outRmDays">—</td></tr><tr><td>WIP period</td><td id="outWipDays">—</td></tr><tr><td>Finished goods period</td><td id="outFgDays">—</td></tr><tr><td><b>Inventory holding period</b></td><td id="inventoryDays">—</td></tr><tr><td>Debtors collection period</td><td id="outDebtorDays">—</td></tr><tr><td>Creditors payment period</td><td id="outCreditorDays">—</td></tr><tr><td><b>Net operating cycle</b></td><td id="operatingCycle">—</td></tr>
+</tbody></table>
+<div class="result"><div><span>Estimated net working capital requirement</span><br><span>Current assets − current liabilities</span></div><strong id="workingCapital">—</strong></div>
+<div class="cards"><div class="mini"><span>Estimated current assets</span><b id="totalCA">—</b></div><div class="mini"><span>Estimated current liabilities</span><b id="totalCL">—</b></div><div class="mini"><span>Gross working capital</span><b id="grossWC">—</b></div></div></section></div>
+<div class="panel" style="margin-top:14px"><h3>Working capital optimization suggestions</h3><ul class="recommendations" id="wcAdvice"></ul></div>
+</section>
+<div class="footer">AgriGrow Financial Dashboard · Educational calculator · Verify assumptions and accounting policies before business decisions</div>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>{const x=Number($(id)?.value);return Number.isFinite(x)?x:0};
+const fmt=n=>'₹'+(Number.isFinite(n)?n:0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const pct=n=>Number.isFinite(n)?n.toFixed(2)+'%':'Not available';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let capitalId=0, yearId=0;
+const sampleCapital=[
+{source:'Equity shares',type:'equity',amount:800000,dividend:12,price:100,growth:3,rf:7,beta:1.1,mrp:6,interest:0,proceeds:0},
+{source:'Preference shares',type:'preference',amount:200000,dividend:10,price:100,growth:0,rf:0,beta:0,mrp:0,interest:0,proceeds:0},
+{source:'Bank term loan',type:'debt',amount:400000,dividend:0,price:0,growth:0,rf:0,beta:0,mrp:0,interest:10,proceeds:400000}
+];
+let capitalData=[];
+function capitalRow(d={}){const id=++capitalId;capitalData.push({id,...d});renderCapital();}
+function renderCapital(){
+$('capitalRows').innerHTML=capitalData.map(d=>`<tr data-id="${d.id}">
+<td><input data-k="source" aria-label="Source name" value="${esc(d.source||'New source')}"></td>
+<td><select data-k="type"><option value="equity" ${d.type==='equity'?'selected':''}>Equity</option><option value="preference" ${d.type==='preference'?'selected':''}>Preference</option><option value="debt" ${d.type==='debt'?'selected':''}>Debt</option></select></td>
+<td><input data-k="amount" type="number" min="0" value="${d.amount??0}"></td>
+<td class="detail-cell"></td><td class="cost-cell">—</td><td class="weight-cell">—</td><td><button class="btn danger remove-capital" type="button">Remove</button></td></tr>`).join('');
+capitalData.forEach(d=>{const tr=$(`capitalRows`).querySelector(`[data-id="${d.id}"]`);renderDetails(tr,d);});
+}
+function renderDetails(tr,d){
+const type=tr.querySelector('[data-k="type"]').value, cell=tr.querySelector('.detail-cell');
+const field=(k,label,step='.1')=>`<label style="display:block;font-size:9px;color:#876958">${label}<input data-detail="${k}" type="number" step="${step}" value="${d[k]??0}" style="width:82px;display:block"></label>`;
+if(type==='equity')cell.innerHTML=`<div style="display:flex;gap:5px;flex-wrap:wrap">${field('dividend','Next annual dividend ₹')}${field('price','Current share price ₹')}${field('growth','Growth %')}${field('rf','Risk-free %')}${field('beta','Beta')}${field('mrp','Market premium %')}</div>`;
+else if(type==='preference')cell.innerHTML=`<div style="display:flex;gap:5px;flex-wrap:wrap">${field('dividend','Annual preference dividend ₹')}${field('price','Net issue proceeds / share ₹')}</div>`;
+else cell.innerHTML=`<div style="display:flex;gap:5px;flex-wrap:wrap">${field('interest','Annual interest %')}${field('proceeds','Net debt proceeds ₹ (optional)')}</div>`;
+}
+function readCapital(){capitalData=capitalData.map(d=>{const tr=$('capitalRows').querySelector(`[data-id="${d.id}"]`);if(!tr)return d;const obj={...d};tr.querySelectorAll('[data-k]').forEach(e=>obj[e.dataset.k]=e.dataset.k==='type'||e.dataset.k==='source'?e.value:Number(e.value)||0);tr.querySelectorAll('[data-detail]').forEach(e=>obj[e.dataset.detail]=Number(e.value)||0);return obj;});}
+function calculateCapital(){
+readCapital();const tax=Math.min(100,Math.max(0,val('taxRate')))/100,method=$('equityMethod').value,total=capitalData.reduce((s,d)=>s+Math.max(0,d.amount||0),0);let weighted=0,debtW=0,ownW=0,invalid=[];
+capitalData.forEach(d=>{let cost=0,amount=Math.max(0,d.amount||0);if(d.type==='equity'){cost=method==='ddm'?(d.price>0?(d.dividend/d.price+d.growth/100)*100:NaN):(d.rf+d.beta*d.mrp);if(!Number.isFinite(cost))invalid.push(d.source+' needs a positive share price');ownW+=amount;}
+else if(d.type==='preference'){cost=d.price>0?d.dividend/d.price*100:NaN;if(!Number.isFinite(cost))invalid.push(d.source+' needs positive net proceeds per share');ownW+=amount;}
+else{const gross=d.proceeds>0?d.proceeds:amount;cost=gross>0?d.interest*amount/gross:NaN;debtW+=amount;}
+d.cost=cost;d.weight=total?amount/total:0;const after=d.type==='debt'?cost*(1-tax):cost;weighted+=Number.isFinite(after)?d.weight*after:0;});
+$('capitalRows').querySelectorAll('tr').forEach(tr=>{const d=capitalData.find(x=>x.id===Number(tr.dataset.id));tr.querySelector('.cost-cell').textContent=Number.isFinite(d.cost)?pct(d.cost):'Check inputs';tr.querySelector('.weight-cell').textContent=pct(d.weight*100);});
+const wacc=total?weighted:NaN;$('wacc').textContent=Number.isFinite(wacc)?pct(wacc):'—';$('mWacc').textContent=Number.isFinite(wacc)?pct(wacc):'—';$('totalFunds').textContent=fmt(total);$('ownershipWeight').textContent=pct(total?ownW/total*100:0);$('debtWeight').textContent=pct(total?debtW/total*100:0);
+$('capitalMessage').className='status'+(invalid.length?' warn':'');$('capitalMessage').textContent=invalid.length?invalid.join('; '):total?'WACC calculated using the funding amounts as weights.':'Add at least one source with a positive funding amount.';
+}
+$('capitalRows').addEventListener('input',e=>{const tr=e.target.closest('tr');if(tr){const d=capitalData.find(x=>x.id===Number(tr.dataset.id));if(e.target.dataset.k==='type')renderDetails(tr,d);calculateCapital();}});
+$('capitalRows').addEventListener('change',()=>calculateCapital());
+$('capitalRows').addEventListener('click',e=>{if(e.target.classList.contains('remove-capital')){const id=Number(e.target.closest('tr').dataset.id);capitalData=capitalData.filter(d=>d.id!==id);renderCapital();calculateCapital();}});
+$('addCapital').onclick=()=>capitalRow({source:'New funding source',type:'equity',amount:0,dividend:0,price:0,growth:0,rf:0,beta:1,mrp:0,interest:0,proceeds:0});
+$('resetCapital').onclick=()=>{capitalData=[];sampleCapital.forEach(x=>capitalRow({...x}));calculateCapital();};
+$('taxRate').oninput=calculateCapital;$('equityMethod').onchange=calculateCapital;
+
+let cashFlows=[];
+function addYear(cf=0,profit=''){cashFlows.push({id:++yearId,cf,profit});renderYears();}
+function renderYears(){$('cashRows').innerHTML=cashFlows.map((x,i)=>`<tr data-id="${x.id}"><td>Year ${i+1}</td><td><input data-year="cf" type="number" value="${x.cf}" aria-label="Year ${i+1} cash flow"></td><td><input data-year="profit" type="number" value="${x.profit}" placeholder="Auto estimate" aria-label="Year ${i+1} accounting profit"></td><td><button class="btn danger remove-year">×</button></td></tr>`).join('');calculateBudget();}
+$('cashRows').addEventListener('input',e=>{const tr=e.target.closest('tr');if(!tr)return;const x=cashFlows.find(a=>a.id===Number(tr.dataset.id));x[e.target.dataset.year]=e.target.value===''?'':Number(e.target.value);calculateBudget();});
+$('cashRows').addEventListener('click',e=>{if(e.target.classList.contains('remove-year')){cashFlows=cashFlows.filter(x=>x.id!==Number(e.target.closest('tr').dataset.id));renderYears();}});
+$('addYear').onclick=()=>addYear(0,'');$('resetYears').onclick=()=>{cashFlows=[];[300000,350000,400000,450000,500000].forEach(x=>addYear(x,''));};
+function npvAt(rate,flows,inv,salv){return -inv+flows.reduce((s,c,i)=>s+(c+(i===flows.length-1?salv:0))/Math.pow(1+rate,i+1),0);}
+function findIRR(flows,inv,salv){let lo=-.9999,hi=1,flo=npvAt(lo,flows,inv,salv),fhi=npvAt(hi,flows,inv,salv);for(let k=0;k<40&&flo*fhi>0;k++){hi=hi*2+1;fhi=npvAt(hi,flows,inv,salv);if(hi>1e8)break;}if(!Number.isFinite(flo)||!Number.isFinite(fhi)||flo*fhi>0)return NaN;for(let k=0;k<200;k++){let mid=(lo+hi)/2,f=npvAt(mid,flows,inv,salv);if(Math.abs(f)<.000001)return mid;if(f*flo>0){lo=mid;flo=f;}else hi=mid;}return(lo+hi)/2;}
+function recoveryPeriod(inv,flows,rate){let cum=0;for(let i=0;i<flows.length;i++){const v=flows[i]/Math.pow(1+rate,i+1);if(cum+v>=inv&&v>0)return i+(inv-cum)/v;cum+=v;}return NaN;}
+function calculateBudget(){
+const inv=Math.max(0,val('investment')),r=Math.max(0,val('discount'))/100,salv=Math.max(0,val('salvage')),flows=cashFlows.map(x=>Number(x.cf)||0),n=flows.length;
+const pv=flows.reduce((s,c,i)=>s+(c+(i===n-1?salv:0))/Math.pow(1+r,i+1),0),npv=pv-inv,pi=inv?pv/inv:NaN;
+let cumulative=0,payback=NaN;for(let i=0;i<n;i++){if(cumulative+flows[i]>=inv&&flows[i]>0){payback=i+(inv-cumulative)/flows[i];break;}cumulative+=flows[i];}
+const dpb=recoveryPeriod(inv,flows,r),irr=findIRR(flows,inv,salv),depr=n?(inv-salv)/n:0;
+const profits=cashFlows.map((x,i)=>x.profit===''||x.profit===undefined?(Number(x.cf)||0)-depr:Number(x.profit));
+const avgProfit=n?profits.reduce((a,b)=>a+b,0)/n:NaN,avgInv=$('arrBasis').value==='initial'?inv:(inv+salv)/2,arr=avgInv?avgProfit/avgInv*100:NaN;
+$('npv').textContent=fmt(npv);$('npv').style.color=npv>=0?'#398044':'#b8392e';$('pi').textContent=Number.isFinite(pi)?pi.toFixed(3):'—';$('payback').textContent=Number.isFinite(payback)?payback.toFixed(2)+' years':'Not recovered';$('dpb').textContent=Number.isFinite(dpb)?dpb.toFixed(2)+' years':'Not recovered';$('arr').textContent=pct(arr);$('irr').textContent=Number.isFinite(irr)?pct(irr*100):'No single IRR found';$('mNpv').textContent=fmt(npv);$('mPI').textContent=Number.isFinite(pi)?pi.toFixed(2)+'×':'—';$('heroInvestment').textContent=fmt(inv);
+let score=0;const checks=[['NPV is positive',npv>0],['IRR exceeds the discount rate',Number.isFinite(irr)&&irr>r],['Profitability index exceeds 1',pi>1]];checks.forEach(([label,ok])=>{if(ok)score++;});
+const status=$('budgetStatus');status.className='status '+(score===3?'':score===0?'bad':'warn');status.textContent=score===3?'Based on NPV, IRR and PI, the project appears financially feasible at the selected discount rate.':score===0?'The project does not currently meet the NPV, IRR and PI feasibility tests. Review cash flows, investment and discount rate.':'The indicators give a mixed result. Review the individual measures and assumptions before deciding.';
+$('budgetAdvice').innerHTML=checks.map(([label,ok])=>`<li>${ok?'✓':'•'} ${label}: ${ok?'Pass':'Does not pass / unavailable'}</li>`).join('')+`<li>Payback: ${Number.isFinite(payback)?payback.toFixed(2)+' years':'Investment not recovered within the project life'}.</li><li>ARR: ${Number.isFinite(arr)?pct(arr):'Not available'}; compare it with your required ARR.</li>`;
+}
+['investment','discount','salvage','arrBasis'].forEach(id=>$(id).addEventListener('input',calculateBudget));
+
+function calculateWorking(){
+const cost=val('annualCost'),materials=val('annualMaterials'),sales=val('annualCreditSales'),rm=val('rmDays'),wip=val('wipDays'),wp=Math.min(100,Math.max(0,val('wipPercent')))/100,fg=val('fgDays'),deb=val('debtorDays'),cred=val('creditorDays');
+const dailyCost=cost/365,dailyMat=materials/365,dailySales=sales/365;
+const raw=dailyMat*rm,wipVal=dailyCost*wip*wp,finished=dailyCost*fg,receivables=dailySales*deb,creditors=dailyMat*cred;
+const inventory=raw+wipVal+finished,cash=val('cashBuffer'),other=val('otherCA'),otherLiab=val('otherCL');
+const ca=inventory+receivables+cash+other,cl=creditors+otherLiab,nwc=ca-cl,invDays=rm+wip+fg,cycle=invDays+deb-cred;
+$('outRmDays').textContent=rm.toFixed(1)+' days';$('outWipDays').textContent=wip.toFixed(1)+' days';$('outFgDays').textContent=fg.toFixed(1)+' days';$('inventoryDays').textContent=invDays.toFixed(1)+' days';$('outDebtorDays').textContent=deb.toFixed(1)+' days';$('outCreditorDays').textContent=cred.toFixed(1)+' days';$('operatingCycle').textContent=cycle.toFixed(1)+' days';
+$('workingCapital').textContent=fmt(nwc);$('totalCA').textContent=fmt(ca);$('totalCL').textContent=fmt(cl);$('grossWC').textContent=fmt(ca);$('mWC').textContent=fmt(nwc);
+const tips=[];if(rm>30)tips.push('Review raw-material reorder levels and coordinate deliveries with suppliers to reduce storage time.');if(wip>10)tips.push('Identify production bottlenecks and improve scheduling to shorten work-in-progress time.');if(fg>20)tips.push('Align production with demand forecasts and promote slow-moving finished goods.');if(deb>30)tips.push('Set clear credit terms, send invoices promptly and follow up on overdue customer balances.');if(cred<20)tips.push('Where commercially appropriate, negotiate reasonable supplier credit terms without losing early-payment discounts.');if(cycle>60)tips.push('The net operating cycle is relatively long; focus on inventory and receivable days to release cash.');if(nwc<0)tips.push('Estimated net working capital is negative. Review short-term funding, payment timing and the reliability of collection forecasts.');if(!tips.length)tips.push('The entered cycle indicators do not show a major delay against the simple guide thresholds. Continue monitoring stock, collections and supplier terms each month.');
+tips.push('Prepare a rolling cash-flow forecast and review working capital at least monthly, especially before seasonal purchasing periods.');
+$('wcAdvice').innerHTML=tips.map(t=>`<li>${t}</li>`).join('');
+}
+['annualCost','annualMaterials','annualCreditSales','rmDays','wipDays','wipPercent','fgDays','debtorDays','creditorDays','cashBuffer','otherCA','otherCL'].forEach(id=>$(id).addEventListener('input',calculateWorking));
+
+function activateTab(name){document.querySelectorAll('.nav a[data-tab]').forEach(a=>a.classList.toggle('active',a.dataset.tab===name));document.querySelectorAll('.tab-panel[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===name));if(document.querySelector('.nav a[data-tab="'+name+'"]'))history.replaceState(null,'','#'+name);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav a[data-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();activateTab(a.dataset.tab);}));
+capitalData=[];sampleCapital.forEach(x=>capitalRow({...x}));
+[300000,350000,400000,450000,500000].forEach(x=>addYear(x,''));
+['taxRate','equityMethod'].forEach(id=>$(id).addEventListener('change',calculateCapital));
+calculateCapital();calculateBudget();calculateWorking();
+const initial=(location.hash||'#overview').slice(1);activateTab(['overview','capital','budget','working'].includes(initial)?initial:'overview');
+</script></body></html>
